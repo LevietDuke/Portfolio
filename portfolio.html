@@ -1,0 +1,1861 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DUC LE VIET — Project Manager &amp; Automation Solution Engineer</title>
+    <meta
+      name="description"
+      content="Personal portfolio of DUC LE VIET — Project Manager & Automation Solution Engineer specializing in industrial automation, WEBER FDS fastening systems, Cleco assembly power tools, MES, NPI Active Align, and FACA yield optimization."
+    />
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS CDN with exact custom design tokens -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'brand-orange': '#f24d29',
+              'brand-dark': '#c63d25',
+              'brand-darker': '#963222',
+              'brand-darkest': '#691c10',
+            },
+            fontFamily: {
+              sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      html {
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        background-color: #963222;
+        color: #ffffff;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        overflow-x: clip;
+      }
+
+      .bg-grid-pattern {
+        background-image:
+          linear-gradient(to right, rgba(255, 255, 255, 0.35) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(255, 255, 255, 0.35) 1px, transparent 1px);
+        background-size: 48px 48px;
+      }
+
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #111111;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #c63d25;
+        border-radius: 9999px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #f24d29;
+      }
+    </style>
+
+    <!-- Import Map: React 18 + Framer Motion + Lucide React + HTM -->
+    <script type="importmap">
+      {
+        "imports": {
+          "react": "https://esm.sh/react@18.3.1",
+          "react-dom/client": "https://esm.sh/react-dom@18.3.1/client",
+          "framer-motion": "https://esm.sh/framer-motion@11.15.0?deps=react@18.3.1,react-dom@18.3.1",
+          "lucide-react": "https://esm.sh/lucide-react@0.469.0?deps=react@18.3.1",
+          "htm": "https://esm.sh/htm@3.1.1"
+        }
+      }
+    </script>
+  </head>
+
+  <body class="bg-brand-darker text-white antialiased selection:bg-brand-orange selection:text-white">
+    <div id="root">
+      <div class="min-h-screen flex items-center justify-center bg-brand-darker text-white/80 text-sm uppercase tracking-[0.3em]">
+        Loading DUC LE VIET Portfolio...
+      </div>
+    </div>
+
+    <script type="module">
+      import React, { useEffect, useRef, useState } from 'react';
+      import { createRoot } from 'react-dom/client';
+      import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion';
+      import {
+        ArrowRight,
+        ArrowUpRight,
+        Award,
+        Briefcase,
+        CheckCircle2,
+        ChevronDown,
+        ChevronLeft,
+        ChevronRight,
+        Cpu,
+        Expand,
+        GraduationCap,
+        Layers,
+        Linkedin,
+        Mail,
+        MapPin,
+        Menu,
+        Phone,
+        Sparkles,
+        X,
+      } from 'lucide-react';
+      import htm from 'htm';
+
+      const html = htm.bind(React.createElement);
+
+      /* ==================== PROFILE DATA ==================== */
+      const PROFILE = {
+        fullName: 'DUC LE VIET',
+        brandFirst: 'DUC',
+        brandSecond: 'LE VIET',
+        title: 'Project Manager & Automation Solution Engineer',
+        location: 'Hai Phong, Vietnam',
+        phone: '0906125372',
+        phoneHref: 'tel:0906125372',
+        email: 'vietducndtn@gmail.com',
+        emailHref: 'mailto:vietducndtn@gmail.com',
+        linkedin: 'https://linkedin.com/in/duc-le-5460011ba',
+        linkedinLabel: 'linkedin.com/in/duc-le-5460011ba',
+      };
+
+      const NAV_LINKS = [
+        { label: 'About', href: '#about' },
+        { label: 'Expertise', href: '#expertise' },
+        { label: 'Experience', href: '#experience' },
+        { label: 'Skills', href: '#skills' },
+        { label: 'Contact', href: '#contact' },
+      ];
+
+      const MEDIA = {
+        heroBgVideo: 'https://strvid.nyc3.cdn.digitaloceanspaces.com/cloudinary/bg1_jgni8n.mp4',
+        heroCircleVideo: 'https://strvid.nyc3.cdn.digitaloceanspaces.com/cloudinary/bg4_hzaahu.mp4',
+        footerVideo: 'https://strvid.nyc3.cdn.digitaloceanspaces.com/cloudinary/bg1_jgni8n.mp4',
+      };
+
+      const LOCAL_PICTURES = {
+        pmpCert: './picture/1.%20PMP%20Certificate.jpg',
+        abbCert: './picture/2.%20ABB%20Robot%20Certificate.jpg',
+        abbPractice: './picture/2.1%20ABB%20Robot%20Practice.jpg',
+        clecoPractice: './picture/3.%20Cleco%20Practice.jpg',
+        weberFds1: './picture/4.1%20Weber%20FDS.jpg',
+        weberFds2: './picture/4.2%20Weber%20FDS.jpg',
+      };
+
+      const CORE_EXPERTISE_CARDS = [
+        {
+          id: 'project-management',
+          number: '01',
+          title: 'Project Management & Pre-Sales',
+          subtitle: 'End-to-End Delivery & ROI Architecture',
+          description:
+            'Leading cross-functional teams across Quality, Production, and global vendors—from technical proposals, system layouts, and ROI-driven cost estimations through installation, commissioning, and mass-production handover.',
+          highlights: ['PMP® Certified', 'Technical Pre-Sales', 'ROI Costing', 'Commissioning'],
+          bgClass: 'bg-slate-800',
+          video: 'https://strvid.nyc3.cdn.digitaloceanspaces.com/cloudinary/bg5_yx7j4k.mp4',
+        },
+        {
+          id: 'automation-system-design',
+          number: '02',
+          title: 'Production Line Automation & System Design',
+          subtitle: 'WEBER FDS, Cleco Tooling & Turnkey Systems',
+          description:
+            'Engineering end-to-end automation upgrades, accurate BOMs, 3D CAD layouts, standalone Cleco smart assembly power tools, and WEBER Schraubautomaten GmbH FDS intelligent fastening systems with real-time MES visibility.',
+          highlights: ['WEBER FDS System', 'Cleco Power Tools', 'MES & 3D CAD', 'ABB Robotics'],
+          bgClass: 'bg-slate-700',
+          video: 'https://strvid.nyc3.cdn.digitaloceanspaces.com/cloudinary/bg2_zvj76l.mp4',
+        },
+        {
+          id: 'npi-yield-faca',
+          number: '03',
+          title: 'NPI, Yield Optimization & FACA',
+          subtitle: 'High-Precision Active Align & Quality Control',
+          description:
+            'Driving New Product Introduction builds, UPH line optimization, statistical yield validation (Minitab & JMP), and Failure Analysis Corrective Action (FACA) using OMM, CT Scanners, and FTIR instrumentation.',
+          highlights: ['Active Align NPI', 'UPH Optimization', 'FACA Root Cause', 'CT / FTIR / OMM'],
+          bgClass: 'bg-brand-orange',
+          video: 'https://strvid.nyc3.cdn.digitaloceanspaces.com/cloudinary/bg3_fqnvi9.mp4',
+        },
+      ];
+
+      const FEATURED_WORK = [
+        {
+          id: 'weber-fds-system',
+          index: '01',
+          shortTitle: 'WEBER FDS System',
+          title: 'VinFast – WEBER FDS Intelligent Fastening System',
+          category: 'WEBER Schraubautomaten GmbH • Mass Production',
+          organization: 'Autologiq Machinery & Engineering • VinFast Factory Plant',
+          period: '11/2025 – Present',
+          summary:
+            'Implemented the WEBER (Germany) Flow Drill Screwdriving (FDS) intelligent fastening system for the VinFast factory plant—overseeing spindle assembly, mechanical/pneumatic integration, commissioning, and transition into Mass Production (MP).',
+          metrics: ['WEBER (Germany) FDS', 'VinFast Plant MP', 'Automated Joining'],
+          image: LOCAL_PICTURES.weberFds2,
+          imagePosition: 'object-[center_20%]',
+          gallery: [
+            {
+              src: LOCAL_PICTURES.weberFds2,
+              caption: '4.2 Weber FDS — Hands-on WEBER FDS automatic screwdriving spindle assembly & calibration',
+            },
+            {
+              src: LOCAL_PICTURES.weberFds1,
+              caption: '4.1 Weber FDS — On-site WEBER FDS tooling setup & cross-functional plant commissioning',
+            },
+          ],
+        },
+        {
+          id: 'cleco-power-tools',
+          index: '02',
+          shortTitle: 'Cleco Power Tools',
+          title: 'Cleco Industrial Assembly Power Tools Integration',
+          category: 'Smart Fastening & MES Traceability',
+          organization: 'Autologiq Machinery & Engineering • Hai Phong',
+          period: '11/2025 – Present',
+          summary:
+            'Integrated Cleco cordless precision nutrunners and intelligent mPro fastening controllers to deliver closed-loop torque accuracy, operator guidance, and real-time MES tightening data visibility on modern production lines.',
+          metrics: ['Cleco Cordless Tools', 'mPro Controller Setup', 'Real-Time Torque Data'],
+          image: LOCAL_PICTURES.clecoPractice,
+          imagePosition: 'object-[center_22%]',
+          gallery: [
+            {
+              src: LOCAL_PICTURES.clecoPractice,
+              caption: '3. Cleco Practice — Configuring Cleco cordless precision tools & mPro fastening controller',
+            },
+          ],
+        },
+        {
+          id: 'iphone-camera-npi',
+          index: '03',
+          shortTitle: 'iPhone 15/16/17 NPI',
+          title: 'LG Innotek – iPhone 15, 16 & 17 Front Camera Modules',
+          category: 'NPI & Active Align Engineering',
+          organization: 'LG Innotek • Hai Phong',
+          period: '02/2023 – 04/2025',
+          summary:
+            'Researched and developed front camera modules for the iPhone 15, 16, and 17 series—establishing manufacturing protocols, configuring trial-run machinery, and optimizing Units Per Hour (UPH) and yield stability.',
+          metrics: ['iPhone 15 / 16 / 17', 'Active Align Process', 'UPH & Yield Control'],
+          image: 'https://strvid.nyc3.cdn.digitaloceanspaces.com/cloudinary/Bali_travel_oxtsng.webp',
+          imagePosition: 'object-center',
+          gallery: [],
+        },
+        {
+          id: 'automation-bom-design',
+          index: '04',
+          shortTitle: 'System & BOM Design',
+          title: 'End-to-End Automation Upgrades & BOM Architecture',
+          category: 'Technical Pre-Sales & System Design',
+          organization: 'Autologiq Machinery & Engineering',
+          period: '11/2025 – Present',
+          summary:
+            'Crafted technical pre-sales proposals, 3D CAD system layouts, ROI-aligned cost estimations, and complete Bills of Materials (BOMs) coordinating cross-functional vendors and internal engineering teams.',
+          metrics: ['3D CAD Layouts', 'Precise BOMs', 'ROI Pre-Sales & After-Sales'],
+          image: 'https://strvid.nyc3.cdn.digitaloceanspaces.com/cloudinary/Northridge_Hero_lltty5.webp',
+          imagePosition: 'object-center',
+          gallery: [],
+        },
+        {
+          id: 'faca-yield-validation',
+          index: '05',
+          shortTitle: 'FACA & Yield Validation',
+          title: 'FACA Root-Cause & Yield Validation Engineering',
+          category: 'Quality & Failure Analysis',
+          organization: 'LG Innotek • Hai Phong',
+          period: '02/2023 – 04/2025',
+          summary:
+            'Developed strict yield validation parameters and executed Failure Analysis Corrective Action (FACA) investigations operating advanced metrology tools including OMM, CT Scanners, and FTIR machines with Minitab & JMP.',
+          metrics: ['OMM / CT / FTIR', 'FACA Methodology', 'Minitab & JMP'],
+          image: 'https://strvid.nyc3.cdn.digitaloceanspaces.com/cloudinary/Naturally_Website_h5aq5g.webp',
+          imagePosition: 'object-center',
+          gallery: [],
+        },
+      ];
+
+      const EXPERIENCE_TIMELINE = [
+        {
+          company: 'Autologiq Machinery & Engineering Co., Ltd',
+          location: 'Hai Phong, Vietnam',
+          period: '11/2025 – Present',
+          role: 'Project Manager & Automation Solution Engineer',
+          responsibilities: [
+            {
+              text: 'Led end-to-end project management, collaborating closely with cross-functional teams (Quality, Production, Engineering) and customers to ensure seamless operations, specializing in troubleshooting, error analysis, and maximizing system reliability.',
+            },
+            {
+              text: 'Crafted technical proposals, system layouts, and cost estimations aligning with ROI goals, focusing on Technical Pre-Sales, After-Sales, and System Architecture, including installation, commissioning, and cross-functional coordination with vendors and internal teams.',
+            },
+            {
+              label: 'Cleco Power Tools Integration',
+              text: 'Integrated Cleco industrial assembly power tools and smart controllers to enhance torque fastening precision, operator ergonomics, and real-time MES data visibility.',
+              photos: [
+                {
+                  src: LOCAL_PICTURES.clecoPractice,
+                  title: '3. Cleco Practice',
+                  caption: 'Hands-on configuration and testing of Cleco cordless precision tools & mPro controller.',
+                },
+              ],
+            },
+            {
+              label: 'WEBER FDS System Engineering',
+              text: 'Engineered and commissioned WEBER Schraubautomaten GmbH (Germany) FDS intelligent fastening systems for automated body-in-white and industrial assembly lines.',
+            },
+            {
+              label: 'System Design',
+              text: 'Delivered end-to-end automation upgrades and generated precise BOMs.',
+            },
+          ],
+          keyProject:
+            'Implemented the Weber (Germany) FDS intelligent fastening system for the VinFast factory plant, successfully transitioning the line into the mass production (MP) phase.',
+          keyProjectPhotos: [
+            {
+              src: LOCAL_PICTURES.weberFds1,
+              title: '4.1 Weber FDS',
+              caption: 'WEBER FDS tooling preparation and collaborative plant-floor setup.',
+            },
+            {
+              src: LOCAL_PICTURES.weberFds2,
+              title: '4.2 Weber FDS',
+              caption: 'WEBER FDS intelligent fastening spindle head calibration and testing.',
+            },
+          ],
+        },
+        {
+          company: 'LG Innotek',
+          location: 'Hai Phong, Vietnam',
+          period: '02/2023 – 04/2025',
+          role: 'New Product Introduction (NPI) | Active Align Engineer',
+          responsibilities: [
+            {
+              text: 'Managed new projects by identifying process changes, establishing new manufacturing protocols, and controlling development builds.',
+            },
+            {
+              text: 'Monitored build statuses, configured machinery for trial runs, and optimized line efficiency to improve Units Per Hour (UPH).',
+            },
+            {
+              text: 'Developed yield validation parameters, optimized machine performance, and strictly controlled failure rates to meet corporate quality requirements.',
+            },
+            {
+              text: 'Executed root cause analysis using Failure Analysis Corrective Action (FACA) techniques and operated advanced FA tools including OMM, CT Scanners, and FTIR machines.',
+            },
+          ],
+          keyProject:
+            'Researched and developed front camera modules for the upcoming iPhone 15, 16 and 17 series.',
+          keyProjectPhotos: [],
+        },
+      ];
+
+      const EDUCATION = {
+        institution: 'Ha Noi University of Industry',
+        location: 'Hanoi, Vietnam',
+        period: '09/2018 – 05/2022',
+        degree: 'Bachelor of Electronics and Telecommunications Engineering Technology',
+        standing: 'Good',
+      };
+
+      const CERTIFICATES = [
+        {
+          id: 'pmp-certificate',
+          title: 'Project Management Professional (PMP) Certificate',
+          issuer: 'Project Management Institute (PMI) • ID: 4518660',
+          tag: 'Leadership',
+          photos: [
+            {
+              src: LOCAL_PICTURES.pmpCert,
+              title: '1. PMP Certificate',
+              caption: 'Official PMI Project Management Professional (PMP)® Certificate — Le Viet Duc',
+            },
+          ],
+        },
+        {
+          id: 'abb-robot-certificate',
+          title: 'ABB Robot Operation Training Certificate',
+          issuer: 'ABB Robotics Vietnam • FlexPendant, RobotStudio® & OmniCore',
+          tag: 'Automation',
+          photos: [
+            {
+              src: LOCAL_PICTURES.abbCert,
+              title: '2. ABB Robot Certificate',
+              caption: 'Official ABB Robot Operation Training — Basic Level Certificate',
+            },
+            {
+              src: LOCAL_PICTURES.abbPractice,
+              title: '2.1 ABB Robot Practice',
+              caption: 'Hands-on ABB IRB 1200 robot operation and programming via FlexPendant',
+            },
+          ],
+        },
+        {
+          id: 'toeic-certificate',
+          title: 'TOEIC Certificate (Reading & Listening: 795, Speaking: 120)',
+          issuer: 'ETS English Proficiency',
+          tag: 'Global Communication',
+          photos: [],
+        },
+      ];
+
+      const SKILL_GROUPS = [
+        {
+          category: 'Technical Skills',
+          items: [
+            'Production Line Automation',
+            'MES (Manufacturing Execution Systems)',
+            'Basic Robot Programming',
+            'C Programming',
+            'Oracle PL/SQL',
+            'Minitab',
+            'JMP',
+            'MS Office Suite',
+            '3D CAD',
+          ],
+        },
+        {
+          category: 'Core Competencies',
+          items: [
+            'Project Management',
+            'Technical Pre-Sales',
+            'Project Commissioning',
+            'System Architecture',
+            'WEBER FDS Intelligent Fastening',
+            'Cleco Smart Assembly Tools',
+            'Camera Module Manufacturing Process',
+            'Yield Optimization',
+            'FACA',
+          ],
+        },
+        {
+          category: 'Professional Skills',
+          items: [
+            'Cross-functional collaboration',
+            'Technical training',
+            'Time management',
+            'Analytical problem-solving',
+          ],
+        },
+        {
+          category: 'Languages',
+          items: [
+            'English (TOEIC Reading & Listening: 795)',
+            'English (TOEIC Speaking: 120)',
+          ],
+        },
+      ];
+
+      /* ==================== IMAGE LIGHTBOX ==================== */
+      function ImageLightbox({ items, currentIndex, onClose, onNavigate }) {
+        const isOpen = Array.isArray(items) && items.length > 0 && currentIndex !== null;
+        const activeItem = isOpen ? items[currentIndex] : null;
+        const hasMultiple = isOpen && items.length > 1;
+
+        useEffect(() => {
+          if (!isOpen) return undefined;
+          const handleKey = (e) => {
+            if (e.key === 'Escape') onClose();
+            if (hasMultiple && e.key === 'ArrowRight') {
+              onNavigate((currentIndex + 1) % items.length);
+            }
+            if (hasMultiple && e.key === 'ArrowLeft') {
+              onNavigate((currentIndex - 1 + items.length) % items.length);
+            }
+          };
+          document.body.style.overflow = 'hidden';
+          window.addEventListener('keydown', handleKey);
+          return () => {
+            document.body.style.overflow = '';
+            window.removeEventListener('keydown', handleKey);
+          };
+        }, [isOpen, hasMultiple, currentIndex, items, onClose, onNavigate]);
+
+        return html`
+          <${AnimatePresence}>
+            ${isOpen &&
+            activeItem &&
+            html`
+              <${motion.div}
+                role="dialog"
+                aria-modal="true"
+                aria-label=${activeItem.title || 'Image preview'}
+                initial=${{ opacity: 0 }}
+                animate=${{ opacity: 1 }}
+                exit=${{ opacity: 0 }}
+                transition=${{ duration: 0.25 }}
+                onClick=${onClose}
+                className="fixed inset-0 z-[120] bg-black/90 backdrop-blur-xl flex flex-col items-center justify-center p-4 sm:p-8"
+              >
+                <div
+                  onClick=${(e) => e.stopPropagation()}
+                  className="w-full max-w-5xl flex items-center justify-between gap-4 mb-4"
+                >
+                  <div className="min-w-0">
+                    ${activeItem.title &&
+                    html`
+                      <p className="text-xs sm:text-sm font-bold uppercase tracking-[0.25em] text-brand-orange truncate">
+                        ${activeItem.title}
+                      </p>
+                    `}
+                    ${activeItem.caption &&
+                    html`
+                      <p className="text-sm sm:text-base text-white/90 mt-0.5 line-clamp-2">
+                        ${activeItem.caption}
+                      </p>
+                    `}
+                  </div>
+
+                  <div className="flex items-center gap-3 shrink-0">
+                    ${hasMultiple &&
+                    html`
+                      <span className="text-xs font-bold uppercase tracking-widest text-white/60">
+                        ${currentIndex + 1} / ${items.length}
+                      </span>
+                    `}
+                    <button
+                      type="button"
+                      onClick=${onClose}
+                      aria-label="Close preview"
+                      className="p-2.5 rounded-full bg-white/10 border border-white/20 text-white hover:bg-brand-orange hover:border-brand-orange transition-colors"
+                    >
+                      <${X} className="w-5 h-5" />
+                    </button>
+                  </div>
+                </div>
+
+                <div
+                  onClick=${(e) => e.stopPropagation()}
+                  className="relative w-full max-w-5xl flex items-center justify-center"
+                >
+                  ${hasMultiple &&
+                  html`
+                    <button
+                      type="button"
+                      onClick=${() => onNavigate((currentIndex - 1 + items.length) % items.length)}
+                      aria-label="Previous image"
+                      className="absolute left-2 sm:left-4 z-10 p-3 rounded-full bg-black/60 border border-white/20 text-white hover:bg-brand-orange hover:border-brand-orange transition-colors"
+                    >
+                      <${ChevronLeft} className="w-5 h-5" />
+                    </button>
+                  `}
+
+                  <${motion.img}
+                    key=${activeItem.src}
+                    src=${activeItem.src}
+                    alt=${activeItem.caption || activeItem.title || 'Preview'}
+                    initial=${{ opacity: 0, scale: 0.96 }}
+                    animate=${{ opacity: 1, scale: 1 }}
+                    transition=${{ duration: 0.25 }}
+                    className="max-h-[76vh] max-w-full w-auto object-contain rounded-2xl border border-white/15 shadow-[0_30px_90px_rgba(0,0,0,0.75)] bg-[#111]"
+                  />
+
+                  ${hasMultiple &&
+                  html`
+                    <button
+                      type="button"
+                      onClick=${() => onNavigate((currentIndex + 1) % items.length)}
+                      aria-label="Next image"
+                      className="absolute right-2 sm:right-4 z-10 p-3 rounded-full bg-black/60 border border-white/20 text-white hover:bg-brand-orange hover:border-brand-orange transition-colors"
+                    >
+                      <${ChevronRight} className="w-5 h-5" />
+                    </button>
+                  `}
+                </div>
+
+                ${hasMultiple &&
+                html`
+                  <div
+                    onClick=${(e) => e.stopPropagation()}
+                    className="mt-4 flex items-center gap-3 overflow-x-auto max-w-full py-1"
+                  >
+                    ${items.map(
+                      (item, idx) => html`
+                        <button
+                          key=${item.src}
+                          type="button"
+                          onClick=${() => onNavigate(idx)}
+                          className=${`relative h-14 w-20 rounded-lg overflow-hidden border-2 transition-all shrink-0 ${
+                            idx === currentIndex
+                              ? 'border-brand-orange scale-105 opacity-100'
+                              : 'border-white/20 opacity-60 hover:opacity-100'
+                          }`}
+                        >
+                          <img
+                            src=${item.src}
+                            alt=${item.title || `Photo ${idx + 1}`}
+                            className="w-full h-full object-cover"
+                          />
+                        </button>
+                      `
+                    )}
+                  </div>
+                `}
+              </${motion.div}>
+            `}
+          </${AnimatePresence}>
+        `;
+      }
+
+      /* ==================== NAVBAR ==================== */
+      function Navbar() {
+        const [scrolled, setScrolled] = useState(false);
+        const [menuOpen, setMenuOpen] = useState(false);
+
+        useEffect(() => {
+          const handleScroll = () => setScrolled(window.scrollY > 50);
+          handleScroll();
+          window.addEventListener('scroll', handleScroll, { passive: true });
+          return () => window.removeEventListener('scroll', handleScroll);
+        }, []);
+
+        useEffect(() => {
+          const handleKeyDown = (e) => {
+            if (e.key === 'Escape') setMenuOpen(false);
+          };
+          if (menuOpen) {
+            document.body.style.overflow = 'hidden';
+            window.addEventListener('keydown', handleKeyDown);
+          } else {
+            document.body.style.overflow = '';
+          }
+          return () => {
+            document.body.style.overflow = '';
+            window.removeEventListener('keydown', handleKeyDown);
+          };
+        }, [menuOpen]);
+
+        return html`
+          <nav
+            aria-label="Primary navigation"
+            className=${`fixed top-4 md:top-6 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] md:w-[calc(100%-3rem)] max-w-7xl rounded-full px-5 md:px-8 py-3 md:py-4 transition-all duration-500 ${
+              scrolled
+                ? 'bg-white/10 backdrop-blur-xl border border-white/20 shadow-[0_12px_40px_rgba(0,0,0,0.35)]'
+                : 'bg-transparent border border-transparent drop-shadow-[0_4px_14px_rgba(0,0,0,0.45)]'
+            }`}
+          >
+            <div className="flex items-center">
+              <a
+                href="#about"
+                className="mr-auto text-2xl md:text-3xl font-black tracking-tighter leading-none select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange rounded-md"
+                aria-label=${`${PROFILE.fullName} — Home`}
+              >
+                <span className="text-white">${PROFILE.brandFirst}</span>
+                <span className="text-white/70 ml-1.5">${PROFILE.brandSecond}</span>
+              </a>
+
+              <ul className="hidden lg:flex items-center gap-8 mr-8">
+                ${NAV_LINKS.map(
+                  (link) => html`
+                    <li key=${link.href}>
+                      <a
+                        href=${link.href}
+                        className="text-xs font-bold uppercase tracking-[0.25em] text-white/90 hover:text-brand-orange transition-colors duration-300"
+                      >
+                        ${link.label}
+                      </a>
+                    </li>
+                  `
+                )}
+              </ul>
+
+              <button
+                type="button"
+                onClick=${() => setMenuOpen(true)}
+                aria-label="Open navigation menu"
+                aria-expanded=${menuOpen}
+                aria-controls="fullscreen-nav-menu"
+                className="p-2 rounded-full text-white hover:text-brand-orange hover:bg-white/10 transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
+              >
+                <${Menu} className="w-6 h-6" strokeWidth=${2.25} />
+              </button>
+            </div>
+          </nav>
+
+          <${AnimatePresence}>
+            ${menuOpen &&
+            html`
+              <${motion.div}
+                id="fullscreen-nav-menu"
+                role="dialog"
+                aria-modal="true"
+                aria-label="Full screen navigation"
+                initial=${{ y: '-100%' }}
+                animate=${{ y: 0 }}
+                exit=${{ y: '-100%' }}
+                transition=${{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                className="fixed inset-0 z-[100] bg-brand-darkest text-white flex flex-col justify-between p-6 md:p-12 overflow-y-auto"
+              >
+                <div className="w-full max-w-7xl mx-auto flex items-center justify-between">
+                  <a
+                    href="#about"
+                    onClick=${() => setMenuOpen(false)}
+                    className="text-2xl md:text-3xl font-black tracking-tighter leading-none"
+                  >
+                    <span className="text-white">${PROFILE.brandFirst}</span>
+                    <span className="text-white/70 ml-1.5">${PROFILE.brandSecond}</span>
+                  </a>
+
+                  <button
+                    type="button"
+                    onClick=${() => setMenuOpen(false)}
+                    aria-label="Close navigation menu"
+                    className="p-3 rounded-full border border-white/20 text-white hover:bg-brand-orange hover:border-brand-orange transition-colors duration-300"
+                  >
+                    <${X} className="w-6 h-6" strokeWidth=${2.25} />
+                  </button>
+                </div>
+
+                <div className="w-full max-w-7xl mx-auto my-auto py-10">
+                  <ul className="flex flex-col gap-4 md:gap-6">
+                    ${NAV_LINKS.map(
+                      (link, idx) => html`
+                        <li key=${link.href} className="overflow-hidden">
+                          <${motion.a}
+                            href=${link.href}
+                            onClick=${() => setMenuOpen(false)}
+                            initial=${{ y: '-100%', opacity: 0 }}
+                            animate=${{ y: 0, opacity: 1 }}
+                            exit=${{ y: '-100%', opacity: 0 }}
+                            transition=${{
+                              duration: 0.45,
+                              delay: 0.12 + idx * 0.06,
+                              ease: [0.22, 1, 0.36, 1],
+                            }}
+                            whileHover=${{ scale: 1.04, x: 14 }}
+                            className="inline-flex items-baseline gap-4 md:gap-6 text-4xl md:text-6xl font-black tracking-tighter uppercase text-white hover:text-brand-orange transition-colors duration-300 origin-left"
+                          >
+                            <span className="text-sm md:text-base font-bold tracking-widest text-brand-orange">
+                              0${idx + 1}
+                            </span>
+                            <span>${link.label}</span>
+                          </${motion.a}>
+                        </li>
+                      `
+                    )}
+                  </ul>
+                </div>
+
+                <div className="w-full max-w-7xl mx-auto pt-6 border-t border-white/15 flex flex-col md:flex-row md:items-center justify-between gap-4 text-sm text-white/80">
+                  <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+                    <span className="inline-flex items-center gap-2">
+                      <${MapPin} className="w-4 h-4 text-brand-orange" />
+                      ${PROFILE.location}
+                    </span>
+                    <a
+                      href=${PROFILE.phoneHref}
+                      className="inline-flex items-center gap-2 hover:text-brand-orange transition-colors"
+                    >
+                      <${Phone} className="w-4 h-4 text-brand-orange" />
+                      ${PROFILE.phone}
+                    </a>
+                    <a
+                      href=${PROFILE.emailHref}
+                      className="inline-flex items-center gap-2 hover:text-brand-orange transition-colors"
+                    >
+                      <${Mail} className="w-4 h-4 text-brand-orange" />
+                      ${PROFILE.email}
+                    </a>
+                  </div>
+                  <a
+                    href=${PROFILE.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 font-semibold uppercase tracking-widest text-xs text-white hover:text-brand-orange transition-colors"
+                  >
+                    LinkedIn Profile
+                    <${ArrowUpRight} className="w-4 h-4" />
+                  </a>
+                </div>
+              </${motion.div}>
+            `}
+          </${AnimatePresence}>
+        `;
+      }
+
+      /* ==================== HERO SECTION ==================== */
+      function HeroSection() {
+        const containerRef = useRef(null);
+        const { scrollYProgress } = useScroll({
+          target: containerRef,
+          offset: ['start start', 'end end'],
+        });
+
+        const wrapperScale = useTransform(scrollYProgress, [0.75, 1], [1, 0.7]);
+        const wrapperY = useTransform(scrollYProgress, [0.75, 1], ['0%', '-8%']);
+        const wrapperRadius = useTransform(scrollYProgress, [0.75, 1], ['0px', '60px']);
+        const wrapperOpacity = useTransform(scrollYProgress, [0.75, 1], [1, 0]);
+
+        const circle1Scale = useTransform(scrollYProgress, [0, 0.48], [0.5, 5]);
+        const circle2Scale = useTransform(scrollYProgress, [0.04, 0.48], [0.38, 4.4]);
+        const circle2Opacity = useTransform(scrollYProgress, [0.3, 0.52], [1, 0]);
+        const circle3Scale = useTransform(scrollYProgress, [0.08, 0.52], [0.26, 3.8]);
+        const circle3Opacity = useTransform(scrollYProgress, [0.34, 0.56], [1, 0]);
+        const circle4Scale = useTransform(scrollYProgress, [0.12, 0.56], [0.14, 3.2]);
+        const circle4Opacity = useTransform(scrollYProgress, [0.38, 0.6], [1, 0]);
+
+        const boxOpacity = useTransform(scrollYProgress, [0, 0.05], [1, 0]);
+        const boxScale = useTransform(scrollYProgress, [0, 0.06], [1, 1.12]);
+
+        const content1Opacity = useTransform(
+          scrollYProgress,
+          [0.15, 0.22, 0.38, 0.45],
+          [0, 1, 1, 0]
+        );
+        const content1Y = useTransform(
+          scrollYProgress,
+          [0.15, 0.22, 0.38, 0.45],
+          [50, 0, 0, -50]
+        );
+
+        const content2Opacity = useTransform(scrollYProgress, [0.45, 0.55], [0, 1]);
+        const content2Y = useTransform(scrollYProgress, [0.45, 0.55], [50, 0]);
+        const content2Pointer = useTransform(scrollYProgress, (v) => (v >= 0.44 ? 'auto' : 'none'));
+
+        return html`
+          <section
+            id="about"
+            ref=${containerRef}
+            aria-label="Hero — DUC LE VIET"
+            className="relative h-[400vh] z-10"
+          >
+            <${motion.div}
+              style=${{
+                scale: wrapperScale,
+                y: wrapperY,
+                borderRadius: wrapperRadius,
+                opacity: wrapperOpacity,
+              }}
+              className="sticky top-0 h-screen w-full overflow-hidden flex items-center justify-center bg-brand-darker will-change-transform shadow-[0_30px_90px_rgba(0,0,0,0.45)]"
+            >
+              <video
+                src=${MEDIA.heroBgVideo}
+                autoPlay
+                loop
+                muted
+                playsInline
+                aria-hidden="true"
+                className="absolute inset-0 w-full h-full object-cover opacity-20 pointer-events-none"
+              />
+
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_20%,rgba(105,28,16,0.55)_100%)] pointer-events-none"
+              />
+
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 flex items-center justify-center pointer-events-none"
+              >
+                <${motion.div}
+                  style=${{ scale: circle1Scale }}
+                  className="absolute w-[50vmin] h-[50vmin] rounded-full bg-brand-orange overflow-hidden will-change-transform shadow-[0_0_90px_rgba(242,77,41,0.4)]"
+                >
+                  <video
+                    src=${MEDIA.heroCircleVideo}
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    className="w-full h-full object-cover mix-blend-overlay opacity-50 pointer-events-none"
+                  />
+                </${motion.div}>
+
+                <${motion.div}
+                  style=${{ scale: circle2Scale, opacity: circle2Opacity }}
+                  className="absolute w-[42vmin] h-[42vmin] rounded-full bg-[#c93a1c] will-change-transform"
+                />
+
+                <${motion.div}
+                  style=${{ scale: circle3Scale, opacity: circle3Opacity }}
+                  className="absolute w-[34vmin] h-[34vmin] rounded-full bg-[#8c2510] will-change-transform"
+                />
+
+                <${motion.div}
+                  style=${{ scale: circle4Scale, opacity: circle4Opacity }}
+                  className="absolute w-[26vmin] h-[26vmin] rounded-full bg-[#521307] will-change-transform"
+                />
+              </div>
+
+              <${motion.div}
+                style=${{ opacity: boxOpacity, scale: boxScale }}
+                className="absolute inset-0 flex items-center justify-center pointer-events-none z-20 will-change-transform"
+              >
+                <span
+                  aria-hidden="true"
+                  className="absolute right-[50%] mr-[14vmin] text-[30vmin] font-black tracking-tighter leading-none text-white select-none drop-shadow-[0_12px_32px_rgba(0,0,0,0.28)]"
+                >
+                  B
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="absolute left-[50%] ml-[11vmin] text-[30vmin] font-black tracking-tighter leading-none text-white select-none drop-shadow-[0_12px_32px_rgba(0,0,0,0.28)]"
+                >
+                  X
+                </span>
+
+                <div className="absolute top-24 md:top-28 inset-x-0 text-center px-6">
+                  <p className="text-xs sm:text-sm md:text-base font-bold uppercase tracking-[0.3em] text-white/90">
+                    ${PROFILE.fullName} • ${PROFILE.title}
+                  </p>
+                </div>
+
+                <div className="absolute bottom-8 md:bottom-12 inset-x-0 flex flex-col items-center gap-2 text-white/80">
+                  <span className="text-[11px] md:text-xs font-bold uppercase tracking-[0.35em]">
+                    Scroll to Explore
+                  </span>
+                  <${motion.div}
+                    animate=${{ y: [0, 7, 0] }}
+                    transition=${{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
+                  >
+                    <${ChevronDown} className="w-5 h-5 text-white" />
+                  </${motion.div}>
+                </div>
+              </${motion.div}>
+
+              <${motion.div}
+                style=${{ opacity: content1Opacity, y: content1Y }}
+                className="relative z-30 max-w-5xl mx-auto px-6 text-center pointer-events-none will-change-transform"
+              >
+                <p className="text-sm md:text-lg font-bold uppercase tracking-[0.3em] text-white/80 mb-5">
+                  Engineering Beyond Limits
+                </p>
+                <h2 className="text-6xl md:text-8xl font-black tracking-tighter leading-tight text-white drop-shadow-[0_8px_30px_rgba(0,0,0,0.25)]">
+                  Think outside the box.
+                </h2>
+                <p className="mt-6 text-lg md:text-xl text-white/90 max-w-2xl mx-auto font-medium">
+                  Delivering turnkey production line automation, WEBER FDS & Cleco precision
+                  fastening architecture, and high-yield NPI engineering across Vietnam’s flagship
+                  factories.
+                </p>
+              </${motion.div}>
+
+              <${motion.div}
+                style=${{
+                  opacity: content2Opacity,
+                  y: content2Y,
+                  pointerEvents: content2Pointer,
+                }}
+                className="absolute inset-0 z-30 flex items-center justify-center px-6 will-change-transform"
+              >
+                <div className="max-w-5xl mx-auto text-center">
+                  <p className="text-sm md:text-lg font-bold uppercase tracking-[0.3em] text-white/85 mb-4">
+                    ${PROFILE.location} • PMP® Certified
+                  </p>
+                  <h1 className="text-6xl md:text-8xl font-black tracking-tighter leading-tight text-white drop-shadow-[0_10px_35px_rgba(0,0,0,0.28)]">
+                    ${PROFILE.fullName}
+                  </h1>
+                  <p className="mt-4 text-xl md:text-3xl font-bold tracking-tight text-white/95">
+                    ${PROFILE.title}
+                  </p>
+                  <p className="mt-4 text-base md:text-lg text-white/85 max-w-2xl mx-auto">
+                    Elevating Brands. Defining Futures. — From WEBER FDS automation at VinFast and
+                    Cleco smart tooling to iPhone 15, 16 & 17 front camera NPI at LG Innotek.
+                  </p>
+
+                  <div className="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a
+                      href="#contact"
+                      className="group inline-flex items-center gap-3 px-8 py-4 rounded-full bg-white text-brand-darkest font-bold uppercase tracking-widest text-sm shadow-[0_14px_40px_rgba(0,0,0,0.3)] hover:bg-brand-darkest hover:text-white border border-white/25 transition-all duration-300"
+                    >
+                      <span>Let's Talk</span>
+                      <${ArrowRight} className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1.5" />
+                    </a>
+                    <a
+                      href="#experience"
+                      className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-black/25 backdrop-blur-md text-white font-bold uppercase tracking-widest text-sm border border-white/30 hover:bg-white/15 transition-all duration-300"
+                    >
+                      Featured Projects
+                    </a>
+                  </div>
+                </div>
+              </${motion.div}>
+            </${motion.div}>
+          </section>
+        `;
+      }
+
+      /* ==================== SERVICES / CORE EXPERTISE ==================== */
+      function StackingCard({ card, index, scrollYProgress }) {
+        const yRanges = [
+          { input: [0.0, 0.16], output: ['30%', '0%'] },
+          { input: [0.22, 0.52], output: ['120%', '0%'] },
+          { input: [0.55, 0.85], output: ['120%', '0%'] },
+        ];
+        const scaleRanges = [
+          { input: [0.22, 0.52, 0.85], output: [1, 0.95, 0.9] },
+          { input: [0.55, 0.85], output: [1, 0.95] },
+          { input: [0.55, 1], output: [1, 1] },
+        ];
+        const opacityRanges = [
+          { input: [0.0, 0.1], output: [0.85, 1] },
+          { input: [0.2, 0.28], output: [0, 1] },
+          { input: [0.52, 0.6], output: [0, 1] },
+        ];
+
+        const y = useTransform(scrollYProgress, yRanges[index].input, yRanges[index].output);
+        const scale = useTransform(
+          scrollYProgress,
+          scaleRanges[index].input,
+          scaleRanges[index].output
+        );
+        const opacity = useTransform(
+          scrollYProgress,
+          opacityRanges[index].input,
+          opacityRanges[index].output
+        );
+
+        const isOrangeCard = card.bgClass === 'bg-brand-orange';
+
+        return html`
+          <${motion.article}
+            style=${{
+              y,
+              scale,
+              opacity,
+              top: `${index * 40}px`,
+              zIndex: index + 1,
+            }}
+            className=${`absolute inset-x-0 h-[calc(100%-80px)] rounded-3xl ${card.bgClass} border border-white/15 shadow-[0_25px_70px_rgba(0,0,0,0.45)] overflow-hidden will-change-transform origin-top`}
+          >
+            <video
+              src=${card.video}
+              autoPlay
+              loop
+              muted
+              playsInline
+              aria-hidden="true"
+              className="absolute inset-0 w-full h-full object-cover opacity-20 pointer-events-none"
+            />
+            <div
+              aria-hidden="true"
+              className=${`absolute inset-0 pointer-events-none ${
+                isOrangeCard
+                  ? 'bg-gradient-to-br from-brand-orange/70 via-brand-orange/40 to-brand-darkest/60'
+                  : 'bg-gradient-to-br from-black/30 via-transparent to-black/55'
+              }`}
+            />
+
+            <div className="relative z-10 h-full p-6 sm:p-8 md:p-10 flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between gap-4 mb-4">
+                  <span
+                    className=${`text-xs md:text-sm font-bold uppercase tracking-[0.3em] ${
+                      isOrangeCard ? 'text-white/90' : 'text-brand-orange'
+                    }`}
+                  >
+                    ${card.subtitle}
+                  </span>
+                  <span className="text-2xl md:text-3xl font-black tracking-tighter text-white/35">
+                    ${card.number}
+                  </span>
+                </div>
+
+                <h3 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight leading-tight text-white">
+                  ${card.title}
+                </h3>
+
+                <p
+                  className=${`mt-4 text-sm sm:text-base md:text-lg leading-relaxed max-w-xl ${
+                    isOrangeCard ? 'text-white/95' : 'text-slate-200'
+                  }`}
+                >
+                  ${card.description}
+                </p>
+              </div>
+
+              <div className="flex flex-wrap gap-2 pt-4">
+                ${card.highlights.map(
+                  (tag) => html`
+                    <span
+                      key=${tag}
+                      className=${`px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider border ${
+                        isOrangeCard
+                          ? 'bg-brand-darkest/30 border-white/25 text-white'
+                          : 'bg-white/10 border-white/15 text-white/90'
+                      }`}
+                    >
+                      ${tag}
+                    </span>
+                  `
+                )}
+              </div>
+            </div>
+          </${motion.article}>
+        `;
+      }
+
+      function ServicesSection() {
+        const containerRef = useRef(null);
+        const { scrollYProgress } = useScroll({
+          target: containerRef,
+          offset: ['start start', 'end end'],
+        });
+        const bgOpacity = useTransform(scrollYProgress, [0, 0.25, 0.9, 1], [0, 0.72, 0.92, 1]);
+
+        return html`
+          <section
+            id="expertise"
+            ref=${containerRef}
+            aria-label="Core Expertise"
+            className="relative h-[300vh] -mt-[100vh] z-20"
+          >
+            <div className="sticky top-0 h-screen w-full flex items-center px-6 md:px-12 lg:px-20 overflow-hidden">
+              <${motion.div}
+                aria-hidden="true"
+                style=${{ opacity: bgOpacity }}
+                className="absolute inset-0 bg-gradient-to-b from-brand-darker via-[#240d09] to-[#111111] pointer-events-none"
+              />
+
+              <div className="relative z-10 w-full max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-8 md:gap-14">
+                <div className="w-full md:w-5/12 space-y-4 md:space-y-6 pt-16 md:pt-0">
+                  <p className="text-sm md:text-lg font-bold uppercase tracking-[0.3em] text-brand-orange">
+                    Engineering Pillars
+                  </p>
+                  <h2 className="text-4xl md:text-6xl font-black tracking-tight leading-tight text-white">
+                    Our Core Expertise.
+                  </h2>
+                  <p className="text-base md:text-lg text-slate-200/90 leading-relaxed max-w-md">
+                    Bridging executive project management with hands-on industrial automation,
+                    WEBER FDS & Cleco fastening integration, and rigorous camera module quality
+                    control.
+                  </p>
+
+                  <div className="hidden sm:grid grid-cols-3 gap-4 pt-4 border-t border-white/15 max-w-md">
+                    <div>
+                      <div className="text-2xl font-black text-white">PMP®</div>
+                      <div className="text-xs uppercase tracking-widest text-slate-400 mt-0.5">
+                        Certified PM
+                      </div>
+                    </div>
+                    <div>
+                      <div className="text-2xl font-black text-brand-orange">FDS</div>
+                      <div className="text-xs uppercase tracking-widest text-slate-400 mt-0.5">
+                        WEBER & Cleco
+                      </div>
+                    </div>
+                    <div>
+                      <div className="text-2xl font-black text-white">795</div>
+                      <div className="text-xs uppercase tracking-widest text-slate-400 mt-0.5">
+                        TOEIC R&L
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="w-full md:w-7/12 relative h-[54vh] md:h-[60vh]">
+                  ${CORE_EXPERTISE_CARDS.map(
+                    (card, index) => html`
+                      <${StackingCard}
+                        key=${card.id}
+                        card=${card}
+                        index=${index}
+                        scrollYProgress=${scrollYProgress}
+                      />
+                    `
+                  )}
+                </div>
+              </div>
+            </div>
+          </section>
+        `;
+      }
+
+      /* ==================== PORTFOLIO ACCORDION ==================== */
+      function PortfolioSection({ onOpenLightbox }) {
+        const [activeIndex, setActiveIndex] = useState(0);
+        const [gallerySelection, setGallerySelection] = useState({});
+
+        return html`
+          <section
+            id="experience"
+            aria-label="Featured Work & Engineering Milestones"
+            className="relative min-h-screen bg-[#111111] py-24 md:py-32 px-6 md:px-12 lg:px-20 z-30 flex flex-col justify-center"
+          >
+            <div className="w-full max-w-7xl mx-auto">
+              <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                <div>
+                  <p className="text-sm md:text-lg font-bold uppercase tracking-[0.3em] text-brand-orange mb-3">
+                    Featured Work
+                  </p>
+                  <h2 className="text-4xl md:text-6xl font-black tracking-tight leading-tight text-white">
+                    Flagship Engineering Impact.
+                  </h2>
+                </div>
+                <p className="text-base md:text-lg text-slate-400 max-w-md">
+                  Hover or select any milestone to explore WEBER FDS systems, Cleco assembly power
+                  tools, and Apple NPI camera module engineering breakthroughs.
+                </p>
+              </div>
+
+              <div
+                className="flex flex-col md:flex-row gap-3 md:gap-4 h-[78vh] md:h-[64vh] w-full"
+                role="list"
+                aria-label="Featured engineering projects"
+              >
+                ${FEATURED_WORK.map((item, idx) => {
+                  const isActive = activeIndex === idx;
+                  const hasGallery = item.gallery && item.gallery.length > 0;
+                  const selectedPhotoIdx = gallerySelection[item.id] ?? 0;
+                  const displayImage = hasGallery ? item.gallery[selectedPhotoIdx].src : item.image;
+
+                  return html`
+                    <div
+                      key=${item.id}
+                      role="listitem"
+                      tabIndex=${0}
+                      aria-expanded=${isActive}
+                      onMouseEnter=${() => setActiveIndex(idx)}
+                      onFocus=${() => setActiveIndex(idx)}
+                      onClick=${() => setActiveIndex(idx)}
+                      onKeyDown=${(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          setActiveIndex(idx);
+                        }
+                      }}
+                      className=${`group relative overflow-hidden rounded-3xl cursor-pointer border transition-all duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange ${
+                        isActive
+                          ? 'flex-[4] md:flex-[5] border-brand-orange/60 shadow-[0_20px_60px_rgba(0,0,0,0.65)]'
+                          : 'flex-[1] border-white/10 hover:border-white/25'
+                      }`}
+                    >
+                      <img
+                        src=${displayImage}
+                        alt=${item.title}
+                        loading="lazy"
+                        className=${`absolute inset-0 w-full h-full object-cover ${
+                          item.imagePosition || 'object-center'
+                        } transition-all duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] pointer-events-none ${
+                          isActive
+                            ? 'opacity-100 blur-none scale-105'
+                            : 'opacity-50 blur-sm scale-100'
+                        }`}
+                      />
+
+                      <div
+                        aria-hidden="true"
+                        className=${`absolute inset-0 transition-all duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] pointer-events-none ${
+                          isActive
+                            ? 'bg-gradient-to-t from-black/95 via-black/45 to-black/20'
+                            : 'bg-black/65'
+                        }`}
+                      />
+
+                      <div
+                        className=${`absolute inset-0 p-4 md:p-6 flex md:flex-col items-center justify-between transition-opacity duration-500 ${
+                          isActive ? 'opacity-0 pointer-events-none' : 'opacity-100'
+                        }`}
+                      >
+                        <span className="text-xs md:text-sm font-black tracking-widest text-brand-orange">
+                          ${item.index}
+                        </span>
+                        <span className="text-sm md:text-base font-bold uppercase tracking-widest text-white/90 whitespace-normal md:whitespace-nowrap md:[writing-mode:vertical-rl] md:rotate-180">
+                          ${item.shortTitle}
+                        </span>
+                        <span className="hidden md:block w-2 h-2 rounded-full bg-white/40" />
+                      </div>
+
+                      <div
+                        className=${`relative z-10 h-full p-5 sm:p-7 md:p-9 flex flex-col justify-between transition-all duration-500 ${
+                          isActive
+                            ? 'opacity-100 translate-y-0 delay-100'
+                            : 'opacity-0 translate-y-4 pointer-events-none'
+                        }`}
+                      >
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-brand-orange/90 text-white text-xs font-bold uppercase tracking-widest whitespace-normal md:whitespace-nowrap">
+                            <span>${item.index}</span>
+                            <span>•</span>
+                            <span>${item.category}</span>
+                          </span>
+
+                          <div className="flex items-center gap-2">
+                            ${hasGallery &&
+                            onOpenLightbox &&
+                            html`
+                              <button
+                                type="button"
+                                onClick=${(e) => {
+                                  e.stopPropagation();
+                                  onOpenLightbox(
+                                    item.gallery.map((g) => ({
+                                      src: g.src,
+                                      title: item.shortTitle,
+                                      caption: g.caption,
+                                    })),
+                                    selectedPhotoIdx
+                                  );
+                                }}
+                                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/55 hover:bg-brand-orange backdrop-blur-md border border-white/25 text-white text-xs font-bold uppercase tracking-wider transition-colors"
+                              >
+                                <${Expand} className="w-3.5 h-3.5" />
+                                <span>
+                                  ${item.gallery.length > 1
+                                    ? `Photos (${item.gallery.length})`
+                                    : 'Full Photo'}
+                                </span>
+                              </button>
+                            `}
+                            <span className="text-xs font-semibold uppercase tracking-widest text-white/80 bg-black/45 backdrop-blur-md px-3 py-1 rounded-full border border-white/15 whitespace-normal md:whitespace-nowrap">
+                              ${item.period}
+                            </span>
+                          </div>
+                        </div>
+
+                        <div className="max-w-2xl">
+                          ${hasGallery &&
+                          item.gallery.length > 1 &&
+                          html`
+                            <div className="mb-3 flex items-center gap-2">
+                              ${item.gallery.map(
+                                (photo, pIdx) => html`
+                                  <button
+                                    key=${photo.src}
+                                    type="button"
+                                    onClick=${(e) => {
+                                      e.stopPropagation();
+                                      setGallerySelection((prev) => ({ ...prev, [item.id]: pIdx }));
+                                    }}
+                                    aria-label=${`Preview photo ${pIdx + 1}`}
+                                    className=${`relative h-12 w-16 rounded-xl overflow-hidden border-2 transition-all ${
+                                      selectedPhotoIdx === pIdx
+                                        ? 'border-brand-orange scale-105 shadow-lg'
+                                        : 'border-white/30 opacity-70 hover:opacity-100'
+                                    }`}
+                                  >
+                                    <img
+                                      src=${photo.src}
+                                      alt=${photo.caption}
+                                      className="w-full h-full object-cover object-top"
+                                    />
+                                  </button>
+                                `
+                              )}
+                            </div>
+                          `}
+
+                          <p className="text-xs sm:text-sm font-bold uppercase tracking-[0.25em] text-brand-orange mb-2 whitespace-normal md:whitespace-nowrap">
+                            ${item.organization}
+                          </p>
+                          <h3 className="text-xl sm:text-2xl md:text-4xl font-black tracking-tight leading-tight text-white whitespace-normal">
+                            ${item.title}
+                          </h3>
+                          <p className="mt-3 text-sm sm:text-base text-slate-200/95 leading-relaxed line-clamp-3 md:line-clamp-none">
+                            ${item.summary}
+                          </p>
+
+                          <div className="mt-4 flex flex-wrap items-center gap-2">
+                            ${item.metrics.map(
+                              (metric) => html`
+                                <span
+                                  key=${metric}
+                                  className="px-3 py-1 rounded-full text-xs font-semibold bg-white/10 backdrop-blur-md border border-white/20 text-white whitespace-normal md:whitespace-nowrap"
+                                >
+                                  ${metric}
+                                </span>
+                              `
+                            )}
+                            <a
+                              href="#career-timeline"
+                              onClick=${(e) => e.stopPropagation()}
+                              className="ml-auto inline-flex items-center gap-1 text-xs font-bold uppercase tracking-widest text-brand-orange hover:text-white transition-colors"
+                            >
+                              Full Details
+                              <${ArrowUpRight} className="w-4 h-4" />
+                            </a>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  `;
+                })}
+              </div>
+            </div>
+          </section>
+        `;
+      }
+
+      /* ==================== CREDENTIALS & SKILLS ==================== */
+      const fadeUp = {
+        hidden: { opacity: 0, y: 28 },
+        visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } },
+      };
+
+      function CredentialsSection({ onOpenLightbox }) {
+        return html`
+          <section
+            id="skills"
+            aria-label="Professional Experience, Education, Certificates, and Skills"
+            className="relative bg-[#111111] border-t border-white/10 py-24 md:py-32 px-6 md:px-12 lg:px-20 z-30"
+          >
+            <div className="w-full max-w-7xl mx-auto space-y-24">
+              <div id="career-timeline" className="scroll-mt-28">
+                <${motion.div}
+                  variants=${fadeUp}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport=${{ once: true, amount: 0.2 }}
+                  className="mb-12"
+                >
+                  <p className="text-sm md:text-lg font-bold uppercase tracking-[0.3em] text-brand-orange mb-3">
+                    Career Trajectory
+                  </p>
+                  <h2 className="text-4xl md:text-6xl font-black tracking-tight leading-tight text-white">
+                    Professional Experience.
+                  </h2>
+                </${motion.div}>
+
+                <div className="space-y-8">
+                  ${EXPERIENCE_TIMELINE.map(
+                    (exp, idx) => html`
+                      <${motion.article}
+                        key=${exp.company}
+                        variants=${fadeUp}
+                        initial="hidden"
+                        whileInView="visible"
+                        viewport=${{ once: true, amount: 0.15 }}
+                        className="relative rounded-3xl bg-slate-800/45 border border-white/10 p-7 sm:p-9 md:p-10 hover:border-brand-orange/40 transition-colors duration-300"
+                      >
+                        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-white/10">
+                          <div>
+                            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.25em] text-brand-orange mb-2">
+                              <${Briefcase} className="w-4 h-4" />
+                              <span>0${idx + 1} • ${exp.role}</span>
+                            </div>
+                            <h3 className="text-2xl md:text-3xl font-black tracking-tight text-white">
+                              ${exp.company}
+                            </h3>
+                          </div>
+
+                          <div className="flex flex-wrap items-center gap-3">
+                            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-semibold text-slate-200">
+                              <${MapPin} className="w-3.5 h-3.5 text-brand-orange" />
+                              ${exp.location}
+                            </span>
+                            <span className="px-4 py-1.5 rounded-full bg-brand-orange/15 border border-brand-orange/40 text-xs font-bold uppercase tracking-widest text-brand-orange">
+                              ${exp.period}
+                            </span>
+                          </div>
+                        </div>
+
+                        <ul className="mt-6 space-y-4 text-slate-200 text-base md:text-lg leading-relaxed">
+                          ${exp.responsibilities.map(
+                            (item) => html`
+                              <li key=${item.text} className="space-y-3">
+                                <div className="flex items-start gap-3">
+                                  <${CheckCircle2} className="w-5 h-5 text-brand-orange shrink-0 mt-1" />
+                                  <span>
+                                    ${item.label &&
+                                    html`<strong className="text-white font-bold">${item.label}: </strong>`}
+                                    ${item.text}
+                                  </span>
+                                </div>
+
+                                ${item.photos &&
+                                item.photos.length > 0 &&
+                                html`
+                                  <div className="pl-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-1">
+                                    ${item.photos.map(
+                                      (photo, pIdx) => html`
+                                        <button
+                                          key=${photo.src}
+                                          type="button"
+                                          onClick=${() => onOpenLightbox && onOpenLightbox(item.photos, pIdx)}
+                                          className="group relative overflow-hidden rounded-2xl border border-white/15 bg-[#111111] text-left hover:border-brand-orange/70 transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
+                                        >
+                                          <div className="relative h-48 w-full overflow-hidden">
+                                            <img
+                                              src=${photo.src}
+                                              alt=${photo.caption}
+                                              loading="lazy"
+                                              className="w-full h-full object-cover object-[center_20%] group-hover:scale-105 transition-transform duration-500"
+                                            />
+                                            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent" />
+                                            <span className="absolute top-3 right-3 p-2 rounded-full bg-black/55 backdrop-blur-md border border-white/20 text-white group-hover:bg-brand-orange transition-colors">
+                                              <${Expand} className="w-3.5 h-3.5" />
+                                            </span>
+                                            <div className="absolute bottom-3 left-3 right-3">
+                                              <p className="text-xs font-bold uppercase tracking-widest text-brand-orange">
+                                                ${photo.title}
+                                              </p>
+                                              <p className="text-xs text-white/90 line-clamp-1 mt-0.5">
+                                                ${photo.caption}
+                                              </p>
+                                            </div>
+                                          </div>
+                                        </button>
+                                      `
+                                    )}
+                                  </div>
+                                `}
+                              </li>
+                            `
+                          )}
+                        </ul>
+
+                        <div className="mt-7 rounded-2xl bg-brand-orange/10 border-l-4 border-brand-orange p-5 sm:p-6">
+                          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.25em] text-brand-orange mb-1.5">
+                            <${Sparkles} className="w-4 h-4" />
+                            <span>Key Project Highlight</span>
+                          </div>
+                          <p className="text-base md:text-lg font-medium text-white leading-relaxed">
+                            ${exp.keyProject}
+                          </p>
+
+                          ${exp.keyProjectPhotos &&
+                          exp.keyProjectPhotos.length > 0 &&
+                          html`
+                            <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                              ${exp.keyProjectPhotos.map(
+                                (photo, pIdx) => html`
+                                  <button
+                                    key=${photo.src}
+                                    type="button"
+                                    onClick=${() =>
+                                      onOpenLightbox && onOpenLightbox(exp.keyProjectPhotos, pIdx)
+                                    }
+                                    className="group relative overflow-hidden rounded-2xl border border-white/15 bg-[#111111] text-left hover:border-brand-orange transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
+                                  >
+                                    <div className="relative h-56 w-full overflow-hidden">
+                                      <img
+                                        src=${photo.src}
+                                        alt=${photo.caption}
+                                        loading="lazy"
+                                        className="w-full h-full object-cover object-[center_22%] group-hover:scale-105 transition-transform duration-500"
+                                      />
+                                      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
+                                      <span className="absolute top-3 right-3 p-2 rounded-full bg-black/55 backdrop-blur-md border border-white/20 text-white group-hover:bg-brand-orange transition-colors">
+                                        <${Expand} className="w-4 h-4" />
+                                      </span>
+                                      <div className="absolute bottom-3 left-4 right-4">
+                                        <p className="text-xs font-bold uppercase tracking-widest text-brand-orange">
+                                          ${photo.title}
+                                        </p>
+                                        <p className="text-xs sm:text-sm text-white/90 line-clamp-2 mt-0.5">
+                                          ${photo.caption}
+                                        </p>
+                                      </div>
+                                    </div>
+                                  </button>
+                                `
+                              )}
+                            </div>
+                          `}
+                        </div>
+                      </${motion.article}>
+                    `
+                  )}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <${motion.div}
+                  variants=${fadeUp}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport=${{ once: true, amount: 0.2 }}
+                  className="lg:col-span-5 rounded-3xl bg-slate-800/50 border border-white/10 p-8 flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.28em] text-brand-orange mb-4">
+                      <${GraduationCap} className="w-4 h-4" />
+                      <span>Education</span>
+                    </div>
+                    <h3 className="text-2xl md:text-3xl font-black tracking-tight text-white">
+                      ${EDUCATION.institution}
+                    </h3>
+                    <p className="mt-3 text-lg font-semibold text-slate-200 leading-snug">
+                      ${EDUCATION.degree}
+                    </p>
+                  </div>
+
+                  <div className="mt-8 pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-sm">
+                    <span className="inline-flex items-center gap-1.5 text-slate-400">
+                      <${MapPin} className="w-4 h-4 text-brand-orange" />
+                      ${EDUCATION.location}
+                    </span>
+                    <div className="flex items-center gap-2">
+                      <span className="px-3 py-1 rounded-full bg-white/10 text-white text-xs font-bold uppercase tracking-wider">
+                        Standing: ${EDUCATION.standing}
+                      </span>
+                      <span className="px-3 py-1 rounded-full bg-brand-orange/15 text-brand-orange text-xs font-bold uppercase tracking-wider">
+                        ${EDUCATION.period}
+                      </span>
+                    </div>
+                  </div>
+                </${motion.div}>
+
+                <${motion.div}
+                  variants=${fadeUp}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport=${{ once: true, amount: 0.15 }}
+                  className="lg:col-span-7 rounded-3xl bg-slate-800/50 border border-white/10 p-8"
+                >
+                  <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.28em] text-brand-orange mb-6">
+                    <${Award} className="w-4 h-4" />
+                    <span>Certifications & Credentials</span>
+                  </div>
+
+                  <div className="space-y-5">
+                    ${CERTIFICATES.map(
+                      (cert) => html`
+                        <div
+                          key=${cert.id}
+                          className="rounded-2xl bg-[#111111]/85 border border-white/10 p-5 hover:border-brand-orange/50 transition-colors duration-300"
+                        >
+                          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div className="flex items-start gap-3.5">
+                              <span className="w-9 h-9 rounded-xl bg-brand-orange/15 border border-brand-orange/35 flex items-center justify-center shrink-0 mt-0.5">
+                                <${Cpu} className="w-4 h-4 text-brand-orange" />
+                              </span>
+                              <div>
+                                <h4 className="text-base md:text-lg font-bold text-white leading-snug">
+                                  ${cert.title}
+                                </h4>
+                                <p className="text-xs uppercase tracking-widest text-slate-400 mt-1">
+                                  ${cert.issuer}
+                                </p>
+                              </div>
+                            </div>
+                            <span className="self-start sm:self-center px-3 py-1 rounded-full bg-slate-800 text-xs font-bold uppercase tracking-wider text-brand-orange border border-white/10 whitespace-nowrap">
+                              ${cert.tag}
+                            </span>
+                          </div>
+
+                          ${cert.photos &&
+                          cert.photos.length > 0 &&
+                          html`
+                            <div
+                              className=${`mt-4 grid gap-3 ${
+                                cert.photos.length > 1 ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1'
+                              }`}
+                            >
+                              ${cert.photos.map(
+                                (photo, pIdx) => html`
+                                  <button
+                                    key=${photo.src}
+                                    type="button"
+                                    onClick=${() => onOpenLightbox && onOpenLightbox(cert.photos, pIdx)}
+                                    className="group relative overflow-hidden rounded-xl border border-white/15 bg-black/50 text-left hover:border-brand-orange transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
+                                  >
+                                    <div className="relative h-44 sm:h-48 w-full overflow-hidden">
+                                      <img
+                                        src=${photo.src}
+                                        alt=${photo.caption}
+                                        loading="lazy"
+                                        className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                                      />
+                                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+                                      <span className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/65 backdrop-blur-md border border-white/20 text-[11px] font-bold uppercase tracking-wider text-white group-hover:bg-brand-orange transition-colors">
+                                        <${Expand} className="w-3 h-3" />
+                                        <span>View</span>
+                                      </span>
+                                      <p className="absolute bottom-2.5 left-3 right-3 text-xs font-bold uppercase tracking-wider text-white drop-shadow">
+                                        ${photo.title}
+                                      </p>
+                                    </div>
+                                  </button>
+                                `
+                              )}
+                            </div>
+                          `}
+                        </div>
+                      `
+                    )}
+                  </div>
+                </${motion.div}>
+              </div>
+
+              <div>
+                <${motion.div}
+                  variants=${fadeUp}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport=${{ once: true, amount: 0.2 }}
+                  className="mb-10"
+                >
+                  <p className="text-sm md:text-lg font-bold uppercase tracking-[0.3em] text-brand-orange mb-3">
+                    Capabilities & Toolstack
+                  </p>
+                  <h2 className="text-4xl md:text-6xl font-black tracking-tight leading-tight text-white">
+                    Skills & Languages.
+                  </h2>
+                </${motion.div}>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  ${SKILL_GROUPS.map(
+                    (group) => html`
+                      <${motion.div}
+                        key=${group.category}
+                        variants=${fadeUp}
+                        initial="hidden"
+                        whileInView="visible"
+                        viewport=${{ once: true, amount: 0.15 }}
+                        className="rounded-3xl bg-slate-800/45 border border-white/10 p-7 hover:border-brand-orange/40 transition-colors duration-300"
+                      >
+                        <div className="flex items-center gap-2.5 mb-5">
+                          <${Layers} className="w-5 h-5 text-brand-orange" />
+                          <h3 className="text-lg md:text-xl font-bold uppercase tracking-wider text-white">
+                            ${group.category}
+                          </h3>
+                        </div>
+                        <div className="flex flex-wrap gap-2.5">
+                          ${group.items.map(
+                            (skill) => html`
+                              <span
+                                key=${skill}
+                                className="px-4 py-2 rounded-full bg-[#111111] border border-white/15 text-sm font-medium text-slate-200 hover:border-brand-orange hover:text-white transition-colors duration-200"
+                              >
+                                ${skill}
+                              </span>
+                            `
+                          )}
+                        </div>
+                      </${motion.div}>
+                    `
+                  )}
+                </div>
+              </div>
+            </div>
+          </section>
+        `;
+      }
+
+      /* ==================== FOOTER SECTION ==================== */
+      function FooterSection() {
+        return html`
+          <footer
+            id="contact"
+            aria-label="Contact & Footer"
+            className="relative h-screen min-h-[640px] bg-brand-darkest flex flex-col justify-between overflow-hidden z-40"
+          >
+            <div className="relative z-20 w-full max-w-7xl mx-auto px-6 md:px-12 pt-24 md:pt-28 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <p className="text-xs sm:text-sm md:text-base font-bold uppercase tracking-[0.3em] text-white/75">
+                ${PROFILE.fullName} — ${PROFILE.title}
+              </p>
+              <a
+                href=${PROFILE.emailHref}
+                className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-[0.25em] text-brand-orange hover:text-white transition-colors duration-300"
+              >
+                <span>Start a Conversation</span>
+                <${ArrowUpRight} className="w-4 h-4" />
+              </a>
+            </div>
+
+            <div className="relative flex-1 flex items-center justify-center my-4 overflow-hidden">
+              <div className="relative w-full h-full flex items-center justify-center mix-blend-screen isolate">
+                <video
+                  src=${MEDIA.footerVideo}
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  aria-hidden="true"
+                  className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+                />
+
+                <div className="relative z-10 w-full h-full flex items-center justify-center bg-black mix-blend-multiply px-4">
+                  <a
+                    href=${PROFILE.emailHref}
+                    aria-label=${`Email ${PROFILE.fullName} at ${PROFILE.email}`}
+                    className="text-[12vw] font-black tracking-tighter leading-none text-white hover:text-brand-orange transition-colors duration-500 select-none text-center"
+                  >
+                    LET'S TALK.
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div className="relative z-20 w-full max-w-7xl mx-auto px-6 md:px-12 pb-8 pt-6 border-t border-white/15">
+              <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-white/80">
+                <div className="flex flex-col md:flex-row items-center gap-4 md:gap-7">
+                  <span className="inline-flex items-center gap-2 text-white/90">
+                    <${MapPin} className="w-4 h-4 text-brand-orange shrink-0" />
+                    <span>${PROFILE.location}</span>
+                  </span>
+
+                  <a
+                    href=${PROFILE.phoneHref}
+                    className="inline-flex items-center gap-2 hover:text-brand-orange transition-colors duration-300"
+                  >
+                    <${Phone} className="w-4 h-4 text-brand-orange shrink-0" />
+                    <span>${PROFILE.phone}</span>
+                  </a>
+
+                  <a
+                    href=${PROFILE.emailHref}
+                    className="inline-flex items-center gap-2 hover:text-brand-orange transition-colors duration-300"
+                  >
+                    <${Mail} className="w-4 h-4 text-brand-orange shrink-0" />
+                    <span>${PROFILE.email}</span>
+                  </a>
+
+                  <a
+                    href=${PROFILE.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 hover:text-brand-orange transition-colors duration-300"
+                  >
+                    <${Linkedin} className="w-4 h-4 text-brand-orange shrink-0" />
+                    <span>${PROFILE.linkedinLabel}</span>
+                  </a>
+                </div>
+
+                <p className="text-xs uppercase tracking-[0.25em] text-white/60">
+                  © ${new Date().getFullYear()} ${PROFILE.fullName}
+                </p>
+              </div>
+            </div>
+          </footer>
+        `;
+      }
+
+      /* ==================== APP ROOT ==================== */
+      function App() {
+        const [lightbox, setLightbox] = useState({ items: [], index: null });
+
+        const openLightbox = (items, index = 0) => setLightbox({ items, index });
+        const closeLightbox = () => setLightbox({ items: [], index: null });
+        const navigateLightbox = (nextIndex) =>
+          setLightbox((prev) => ({ ...prev, index: nextIndex }));
+
+        return html`
+          <div className="relative min-h-screen bg-brand-darker text-white font-sans">
+            <div
+              aria-hidden="true"
+              className="fixed inset-0 bg-grid-pattern opacity-10 pointer-events-none z-[5]"
+            />
+            <${Navbar} />
+            <main>
+              <${HeroSection} />
+              <${ServicesSection} />
+              <${PortfolioSection} onOpenLightbox=${openLightbox} />
+              <${CredentialsSection} onOpenLightbox=${openLightbox} />
+            </main>
+            <${FooterSection} />
+            <${ImageLightbox}
+              items=${lightbox.items}
+              currentIndex=${lightbox.index}
+              onClose=${closeLightbox}
+              onNavigate=${navigateLightbox}
+            />
+          </div>
+        `;
+      }
+
+      createRoot(document.getElementById('root')).render(html`<${App} />`);
+    </script>
+  </body>
+</html>
